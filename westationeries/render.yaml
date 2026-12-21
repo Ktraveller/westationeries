@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: hm-stationary
+    runtime: python
+    buildCommand: bash build.sh
+    startCommand: python manage.py migrate --noinput && gunicorn hm_stationary.wsgi:application
